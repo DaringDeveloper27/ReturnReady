@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    let purchases = [
+    @State private var purchases = [
         Purchase(
             productName: "iPhone 18 Pro",
             productStore: "Apple",
@@ -49,6 +49,13 @@ struct ContentView: View {
         ForEach(purchases) { purchase in
             PurchaseRowView(purchase: purchase)
         }
+        
+        Button("Add Purchase"){
+            purchases.append(
+                Purchase(productName: "AirPods Pro 3", productStore: "Apple", productPrice: 249.99)
+            )
+        }
+        .buttonStyle(.borderedProminent)
         
     }
 }
