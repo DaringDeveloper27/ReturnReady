@@ -2,8 +2,8 @@
 //  ContentView.swift
 //  ReturnReady
 //
-//  Created by Mahesh Kumar Tambisetty on 12/29/26.
-//
+//  Created by Dharmesh Kumar Tambisetty on 12/29/26.
+//  Content: Displays and manages purchases
 
 import SwiftUI
 
@@ -25,6 +25,7 @@ struct ContentView: View {
             productPrice: 399.00
         )
     ]
+    @State private var showingAddPurchase = false
     var body: some View {
         VStack (alignment: .leading, spacing: 16) { // Vertical Stack
             Text("ReturnReady")
@@ -37,6 +38,11 @@ struct ContentView: View {
             Text("My Purchases")
                 .font(.title2)
                 .fontWeight(.semibold)
+        }.sheet(isPresented: $showingAddPurchase) {
+            AddPurchaseView { purchase in
+                purchases.append(purchase)
+                showingAddPurchase = false
+            }
         }
         .frame(
             maxWidth: .infinity,
@@ -51,9 +57,7 @@ struct ContentView: View {
         }
         
         Button("Add Purchase"){
-            purchases.append(
-                Purchase(productName: "AirPods Pro 3", productStore: "Apple", productPrice: 249.99)
-            )
+            showingAddPurchase = true
         }
         .buttonStyle(.borderedProminent)
         

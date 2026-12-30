@@ -3,7 +3,7 @@
 //  ReturnReady
 //
 //  Created by Dharmesh Kumar Tambisetty on 12/29/26.
-//
+//  Content: How a purchase looks
 
 import SwiftUI
 

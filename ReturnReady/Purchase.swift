@@ -3,7 +3,7 @@
 //  ReturnReady
 //
 //  Created by Dharmesh Kumar Tambisetty on 12/29/26.
-//
+//  Content: What a purchase is
 
 import Foundation
 
