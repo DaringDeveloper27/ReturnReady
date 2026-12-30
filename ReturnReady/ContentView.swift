@@ -28,6 +28,11 @@ struct ContentView: View {
             returnDeadline: Date()
         )
     ]
+    func savePurchases(){
+        if let encoded = try? JSONEncoder().encode(purchases){ // create JSON coneverter and converts purchases into data
+            UserDefaults.standard.set(encoded, forKey: "purchases")
+        }
+    }
     @State private var showingAddPurchase = false
     var body: some View {
         VStack (alignment: .leading, spacing: 16) { // Vertical Stack
@@ -41,31 +46,48 @@ struct ContentView: View {
             Text("My Purchases")
                 .font(.title2)
                 .fontWeight(.semibold)
+            
+            ForEach(purchases) { purchase in
+                PurchaseRowView(purchase: purchase)
+            }
+            
+            Button("Add Purchase"){
+                showingAddPurchase = true
+            }
+            .buttonStyle(.borderedProminent)
+            
+            
         }.sheet(isPresented: $showingAddPurchase) // opens another section of the page, like a smaller screen
         {
             AddPurchaseView { // implementation of onSave
                 purchase in purchases.append(purchase)
+                savePurchases()
                 showingAddPurchase = false
             }
+        }
+        .onAppear{
+            loadPurchases()
         }
         .frame(
             maxWidth: .infinity,
             maxHeight: .infinity,
             alignment: .topLeading
-        )
+        ).padding()
         
-        .padding()
-        
-        ForEach(purchases) { purchase in
-            PurchaseRowView(purchase: purchase)
-        }
-        
-        Button("Add Purchase"){
-            showingAddPurchase = true
-        }
-        .buttonStyle(.borderedProminent)
         
     }
+    
+    func loadPurchases(){
+        if let data = UserDefaults.standard.data(forKey: "purchases"){
+            if let decoded = try? JSONDecoder().decode(
+                [Purchase].self, from:data
+            ){
+                purchases = decoded
+            }
+            
+        }
+    }
+    
 }
 
 #Preview {

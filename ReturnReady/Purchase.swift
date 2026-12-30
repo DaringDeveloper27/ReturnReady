@@ -7,12 +7,26 @@
 
 import Foundation
 
-struct Purchase: Identifiable {
-    let id = UUID() // Creates unique id for each purchase
+struct Purchase: Identifiable, Codable {
+    let id: UUID // Creates unique id for each purchase
     var productName: String
     var productStore: String
     var productPrice: Double
     var returnDeadline: Date // date value
+    
+    init( // intializing property for each unique id
+            id: UUID = UUID(),
+            productName: String,
+            productStore: String,
+            productPrice: Double,
+            returnDeadline: Date
+        ) {
+            self.id = id
+            self.productName = productName
+            self.productStore = productStore
+            self.productPrice = productPrice
+            self.returnDeadline = returnDeadline
+        }
     
     // Computated properties
     var formattedPrice: String{
