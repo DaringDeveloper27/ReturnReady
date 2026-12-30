@@ -21,6 +21,12 @@ struct ContentView: View {
                 .font(.title2)
                 .fontWeight(.semibold)
         }
+        .frame(
+            maxWidth: .infinity,
+            maxHeight: .infinity,
+            alignment: .topLeading
+        )
+        
         .padding()
         
         PurchaseRowView(
@@ -28,6 +34,14 @@ struct ContentView: View {
                 productName: "iPhone 18 Pro",
                 productStore: "Apple",
                 productPrice: 1199.00
+            )
+        )
+    
+        PurchaseRowView(
+            purchase: Purchase(
+                productName: "iPhone Duo",
+                productStore: "Apple",
+                productPrice: 1999.00
             )
         )
         
