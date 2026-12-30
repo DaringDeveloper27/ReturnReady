@@ -8,6 +8,23 @@
 import SwiftUI
 
 struct ContentView: View {
+    let purchases = [
+        Purchase(
+            productName: "iPhone 18 Pro",
+            productStore: "Apple",
+            productPrice: 1199.00
+        ),
+        Purchase(
+            productName: "iPhone Duo",
+            productStore: "Apple",
+            productPrice: 1999.00
+        ),
+        Purchase(
+            productName: "Apple Watch Series 12",
+            productStore: "Apple",
+            productPrice: 399.00
+        )
+    ]
     var body: some View {
         VStack (alignment: .leading, spacing: 16) { // Vertical Stack
             Text("ReturnReady")
@@ -29,21 +46,9 @@ struct ContentView: View {
         
         .padding()
         
-        PurchaseRowView(
-            purchase: Purchase(
-                productName: "iPhone 18 Pro",
-                productStore: "Apple",
-                productPrice: 1199.00
-            )
-        )
-    
-        PurchaseRowView(
-            purchase: Purchase(
-                productName: "iPhone Duo",
-                productStore: "Apple",
-                productPrice: 1999.00
-            )
-        )
+        ForEach(purchases) { purchase in
+            PurchaseRowView(purchase: purchase)
+        }
         
     }
 }

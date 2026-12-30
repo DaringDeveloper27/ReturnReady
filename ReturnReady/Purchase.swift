@@ -7,7 +7,8 @@
 
 import Foundation
 
-struct Purchase{
+struct Purchase: Identifiable {
+    let id = UUID() // Creates unique id for each purchase
     var productName: String
     var productStore: String
     var productPrice: Double
