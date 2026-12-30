@@ -26,8 +26,7 @@ struct PurchaseRowView: View {
             }
             Spacer()
             
-            Text(purchase.productPrice, format: .currency(code: "USD")) // Fixed the zero formatting
-                .font(.headline)
+            Text(purchase.formattedPrice).font(.headline)
             
 
         }

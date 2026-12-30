@@ -13,4 +13,8 @@ struct Purchase: Identifiable {
     var productStore: String
     var productPrice: Double
     
+    var formattedPrice: String{
+        String(format: "$%.2f", productPrice)
+    }
+    
 }

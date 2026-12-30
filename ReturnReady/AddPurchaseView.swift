@@ -12,7 +12,7 @@ struct AddPurchaseView: View {
     @State private var productStore = ""
     @State private var productPrice = ""
     
-    var onSave : (Purchase) -> Void
+    var onSave : (Purchase) -> Void // accepts a purchse and returns nothing
     
     var body: some View {
         Form {
@@ -24,7 +24,7 @@ struct AddPurchaseView: View {
                 TextField("Price", text: $productPrice)
                     .keyboardType(.decimalPad)
             }
-            Button("Save Purchase") {
+            Button("Save Purchase") { // closure
                 guard let numericPrice = Double(productPrice) else{ // if price is double succeeds, else conversion fails
                     return
                 }

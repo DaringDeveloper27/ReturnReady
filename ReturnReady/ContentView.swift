@@ -38,9 +38,10 @@ struct ContentView: View {
             Text("My Purchases")
                 .font(.title2)
                 .fontWeight(.semibold)
-        }.sheet(isPresented: $showingAddPurchase) {
-            AddPurchaseView { purchase in
-                purchases.append(purchase)
+        }.sheet(isPresented: $showingAddPurchase) // opens another section of the page, like a smaller screen
+        {
+            AddPurchaseView { // implementation of onSave
+                purchase in purchases.append(purchase)
                 showingAddPurchase = false
             }
         }
