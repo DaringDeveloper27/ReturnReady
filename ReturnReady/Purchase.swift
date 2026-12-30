@@ -12,9 +12,23 @@ struct Purchase: Identifiable {
     var productName: String
     var productStore: String
     var productPrice: Double
+    var returnDeadline: Date // date value
     
+    // Computated properties
     var formattedPrice: String{
         String(format: "$%.2f", productPrice)
+    }
+    
+    var isReturnAvailable: Bool {
+        returnDeadline >= Date() // compares dates' values
+    }
+    
+    var returnStatus: String{
+        if isReturnAvailable {
+            return "Return Available"
+        } else {
+            return "Return Expired"
+        }
     }
     
 }

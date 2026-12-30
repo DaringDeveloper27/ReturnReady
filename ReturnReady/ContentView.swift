@@ -12,17 +12,20 @@ struct ContentView: View {
         Purchase(
             productName: "iPhone 18 Pro",
             productStore: "Apple",
-            productPrice: 1199.00
+            productPrice: 1199.00,
+            returnDeadline: Date()
         ),
         Purchase(
             productName: "iPhone Duo",
             productStore: "Apple",
-            productPrice: 1999.00
+            productPrice: 1999.00,
+            returnDeadline: Date()
         ),
         Purchase(
             productName: "Apple Watch Series 12",
             productStore: "Apple",
-            productPrice: 399.00
+            productPrice: 399.00,
+            returnDeadline: Date()
         )
     ]
     @State private var showingAddPurchase = false

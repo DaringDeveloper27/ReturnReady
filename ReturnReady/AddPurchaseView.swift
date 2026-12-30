@@ -11,6 +11,7 @@ struct AddPurchaseView: View {
     @State private var productName = ""
     @State private var productStore = ""
     @State private var productPrice = ""
+    @State private var returnDeadline = Date()
     
     var onSave : (Purchase) -> Void // accepts a purchse and returns nothing
     
@@ -23,13 +24,15 @@ struct AddPurchaseView: View {
                 
                 TextField("Price", text: $productPrice)
                     .keyboardType(.decimalPad)
+                
+                DatePicker("Return Deadline", selection: $returnDeadline, displayedComponents: .date)
             }
             Button("Save Purchase") { // closure
                 guard let numericPrice = Double(productPrice) else{ // if price is double succeeds, else conversion fails
                     return
                 }
                 
-                let purchase = Purchase(productName: productName, productStore: productStore, productPrice: numericPrice)
+                let purchase = Purchase(productName: productName, productStore: productStore, productPrice: numericPrice, returnDeadline: returnDeadline)
                 
                 onSave(purchase)
             }

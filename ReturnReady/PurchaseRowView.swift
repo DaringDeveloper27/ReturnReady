@@ -23,6 +23,13 @@ struct PurchaseRowView: View {
                 Text(purchase.productStore)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                
+                Text(purchase.returnStatus)
+                    .font(.caption)
+                    .foregroundStyle(
+                        purchase.isReturnAvailable ? .green : .red
+                    )
+                
             }
             Spacer()
             
@@ -43,7 +50,8 @@ struct PurchaseRowView: View {
         purchase: Purchase(
             productName: "iPhone 18 Pro",
             productStore: "Apple",
-            productPrice: 1199.00
+            productPrice: 1199.00,
+            returnDeadline: Date()
         )
     )
 }
