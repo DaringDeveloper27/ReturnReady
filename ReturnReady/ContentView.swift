@@ -34,6 +34,7 @@ struct ContentView: View {
         }
     }
     @State private var showingAddPurchase = false
+    @State private var selectedFilter: PurchaseFilter = .all
     var body: some View {
         VStack (alignment: .leading, spacing: 16) { // Vertical Stack
             Text("ReturnReady")
@@ -47,8 +48,17 @@ struct ContentView: View {
                 .font(.title2)
                 .fontWeight(.semibold)
             
+            // Filter Style
+            Picker("Filter", selection: $selectedFilter) {
+                ForEach(PurchaseFilter.allCases, id: \.self) { filter in
+                    Text(filter.rawValue)
+                        .tag(filter)
+                }
+            }
+            .pickerStyle(.segmented)
+            
             List{
-                ForEach(purchases) { purchase in
+                ForEach(filteredPurchases) { purchase in
                     PurchaseRowView(purchase: purchase)
                 }
                 .onDelete(perform: deletePurchases(at:))
@@ -80,6 +90,23 @@ struct ContentView: View {
         ).padding()
         
         
+    }
+    
+    var filteredPurchases: [Purchase] {
+        switch selectedFilter {
+        case .all:
+            return purchases
+
+        case .active:
+            return purchases.filter { // creates array of only available elements
+                $0.isReturnAvailable // if return is available
+            }
+
+        case .expired:
+            return purchases.filter {
+                !$0.isReturnAvailable // if return not available
+            }
+        }
     }
     
     func loadPurchases(){
