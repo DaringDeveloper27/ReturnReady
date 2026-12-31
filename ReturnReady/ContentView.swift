@@ -119,8 +119,14 @@ struct ContentView: View {
             
         }
     }
-    func deletePurchases(at offsets: IndexSet){
-        purchases.remove(atOffsets: offsets)
+    func deletePurchases(at offsets: IndexSet){ // uses UUIDs to delete than array positions
+        let purchasesToDelete = offsets.map{
+            filteredPurchases[$0].id
+        }
+        
+        purchases.removeAll{
+            purchasesToDelete.contains($0.id)
+        }
         savePurchases()
     }
     
