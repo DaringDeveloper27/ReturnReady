@@ -47,9 +47,14 @@ struct ContentView: View {
                 .font(.title2)
                 .fontWeight(.semibold)
             
-            ForEach(purchases) { purchase in
-                PurchaseRowView(purchase: purchase)
+            List{
+                ForEach(purchases) { purchase in
+                    PurchaseRowView(purchase: purchase)
+                }
+                .onDelete(perform: deletePurchases(at:))
             }
+            .listStyle(.plain)
+            .frame(maxHeight: .infinity)
             
             Button("Add Purchase"){
                 showingAddPurchase = true
@@ -86,6 +91,10 @@ struct ContentView: View {
             }
             
         }
+    }
+    func deletePurchases(at offsets: IndexSet){
+        purchases.remove(atOffsets: offsets)
+        savePurchases()
     }
     
 }
